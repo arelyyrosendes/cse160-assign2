@@ -58,7 +58,7 @@ function main() {
   setupUI(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor);
   setupMouse(canvas);
 
-  // First render immediately (so you see something even with animation off)
+  // First render immediately
   render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor);
 
   // Start loop
@@ -67,7 +67,7 @@ function main() {
   );
 }
 
-// ===== UI (FIXED: uses getElementById, not implicit globals) =====
+// ===== UI =====
 function setupUI(gl, a, uM, uG, uC) {
   const globalYEl = document.getElementById("globalY");
   const globalXEl = document.getElementById("globalX");
@@ -87,7 +87,7 @@ function setupUI(gl, a, uM, uG, uC) {
   animOffEl.onclick = () => { g_animate = false; };
 }
 
-// ===== Mouse (Shift+Click poke) =====
+// ===== Mouse =====
 function setupMouse(canvas) {
   canvas.onmousedown = (ev) => {
     if (ev.shiftKey) {
@@ -104,7 +104,7 @@ function updateAnimationAngles() {
   g_flKnee = -35 + 20 * Math.sin(g_seconds * 3.0 + 1.2);
   g_flAnkle = 10 * Math.sin(g_seconds * 3.0 + 2.0);
 
-  // poke sequence override (short special animation)
+  // poke sequence
   if (g_poke) {
     const t = g_seconds - g_pokeStart;
     if (t < 0.5) {
@@ -139,7 +139,7 @@ function tick(gl, a, uM, uG, uC) {
   requestAnimationFrame(() => tick(gl, a, uM, uG, uC));
 }
 
-// ===== Render (draw the pig) =====
+// ===== Render =====
 function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
@@ -160,7 +160,7 @@ function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   body.scale(0.9, 0.45, 0.55);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, body, PINK);
 
-  // Body frame (for attachments)
+  // Body frame
   const bodyFrame = new Matrix4();
   bodyFrame.translate(0, -0.05, 0);
 
@@ -189,7 +189,7 @@ function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   earR.scale(0.12, 0.12, 0.10);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, earR, PINK);
 
-  // ===== SIMPLE LEGS (3 single-part legs) =====
+  // ===== SIMPLE LEGS =====
   let bl = new Matrix4(bodyFrame);
   bl.translate(-0.35, -0.35, 0.22);
   bl.scale(0.12, 0.30, 0.12);
@@ -205,12 +205,12 @@ function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   fr.scale(0.12, 0.30, 0.12);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, fr, DARK);
 
-  // ===== FRONT-LEFT LEG (3-level chain: thigh -> calf -> hoof) =====
+  // ===== FRONT-LEFT LEG =====
   // Hip anchor
   let hip = new Matrix4(bodyFrame);
   hip.translate(0.30, -0.12, 0.22);
 
-  // Thigh (upper)
+  // Thigh
   let thigh = new Matrix4(hip);
   thigh.rotate(g_flHip, 0, 0, 1);
   thigh.translate(0, -0.18, 0);
@@ -219,7 +219,7 @@ function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   thighShape.scale(0.12, 0.22, 0.12);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, thighShape, DARK);
 
-  // Calf (lower)
+  // Calf
   let calf = new Matrix4(thigh);
   calf.translate(0, -0.22, 0);
   calf.rotate(g_flKnee, 0, 0, 1);
@@ -229,14 +229,14 @@ function render(gl, a_Position, u_ModelMatrix, u_GlobalRotation, u_FragColor) {
   calfShape.scale(0.10, 0.20, 0.10);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, calfShape, DARK);
 
-  // Hoof (foot)
+  // Hoof
   let hoof = new Matrix4(calf);
   hoof.translate(0.05, -0.20, 0);
   hoof.rotate(g_flAnkle, 0, 0, 1);
   hoof.scale(0.14, 0.08, 0.14);
   drawCube(gl, a_Position, u_ModelMatrix, u_FragColor, hoof, DARK);
 
-  // ===== TAIL (extra parts) =====
+  // ===== TAIL =====
   let tailBase = new Matrix4(bodyFrame);
   tailBase.translate(-0.55, 0.10, 0);
   tailBase.rotate(20, 0, 0, 1);
