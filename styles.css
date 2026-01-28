@@ -1,0 +1,35 @@
+body {
+  font-family: system-ui, Arial, sans-serif;
+  background: #f7f7f7;
+  text-align: center;
+}
+
+canvas {
+  border: 1px solid #999;
+  background: white;
+}
+
+.controls {
+  width: 600px;
+  margin: 12px auto;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+}
+
+button {
+  margin: 8px 8px 8px 0;
+}
+
+#fps {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.7;
+}

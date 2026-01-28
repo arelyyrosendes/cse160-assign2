@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CSE 160 - Blocky Pig</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body onload="main()">
+  <h2>🐷 Blocky Pig – CSE 160</h2>
+
+  <canvas id="webgl" width="600" height="600"></canvas>
+
+  <div class="controls">
+    <label>Global Y Rotation
+      <input type="range" id="globalY" min="-180" max="180" value="0">
+    </label>
+
+    <label>Global X Rotation
+      <input type="range" id="globalX" min="-60" max="60" value="0">
+    </label>
+
+    <label>Front-Left Hip
+      <input type="range" id="flHip" min="-60" max="60" value="0">
+    </label>
+
+    <label>Front-Left Knee
+      <input type="range" id="flKnee" min="-90" max="30" value="-30">
+    </label>
+
+    <button id="animOn">Animation ON</button>
+    <button id="animOff">Animation OFF</button>
+
+    <div id="fps">FPS:</div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="lib/cuon-utils.js"></script>
+  <script src="lib/cuon-matrix-cse160.js"></script>
+
+  <!-- App files -->
+  <script src="shaders.js"></script>
+  <script src="Cube.js"></script>
+  <script src="World.js"></script>
+</body>
+</html>
